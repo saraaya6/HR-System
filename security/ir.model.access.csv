@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_shift_config_user,hr.shift.config.user,model_hr_shift_config,hr.group_hr_user,1,1,1,1
+access_hr_shift_config_manager,hr.shift.config.manager,model_hr_shift_config,hr.group_hr_manager,1,1,1,1
+access_hr_attendance_custom_user,hr.attendance.custom.user,model_hr_attendance_custom,hr.group_hr_user,1,1,1,0
+access_hr_attendance_custom_manager,hr.attendance.custom.manager,model_hr_attendance_custom,hr.group_hr_manager,1,1,1,1

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- نموذج الموظف / Employee Form View                          -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="view_hr_employee_saudi_form" model="ir.ui.view">
+        <field name="name">hr.employee.saudi.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_print_cv"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-print"
+                        string="السيرة الذاتية / CV"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+
+                <!-- ──────────────────────────────────── -->
+                <!-- تبويب البيانات الشخصية / Personal Info Tab -->
+                <!-- ──────────────────────────────────── -->
+                <page string="البيانات الشخصية / Personal Info" name="saudi_personal_info">
+                    <group>
+                        <group string="المعلومات الشخصية / Personal Information">
+                            <field name="employee_full_name_ar"/>
+                            <field name="employee_full_name_en"/>
+                            <field name="employee_phone"/>
+                            <field name="employee_email"/>
+                            <field name="employee_national_id_number"/>
+                            <field name="employee_nationality"/>
+                            <field name="employee_date_of_birth"/>
+                            <field name="employee_gender"/>
+                            <field name="employee_marital_status"/>
+                        </group>
+                        <group string="العنوان / Address">
+                            <field name="employee_address" nolabel="1" placeholder="أدخل العنوان الكامل / Enter full address..."/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- تبويب البيانات المهنية / Professional Info Tab -->
+                <!-- ──────────────────────────────────── -->
+                <page string="البيانات المهنية / Professional Info" name="saudi_professional_info">
+                    <group>
+                        <group string="معلومات الوظيفة / Job Information">
+                            <field name="employee_job_title"/>
+                            <field name="employee_department_name"/>
+                            <field name="employee_hire_date"/>
+                            <field name="employee_contract_type"/>
+                            <field name="employee_salary"/>
+                        </group>
+                        <group string="مراقبة الإجازات والمباشرة / Leave &amp; Resumption Tracking">
+                            <field name="last_leave_start_date"/>
+                            <field name="last_leave_end_date"/>
+                            <field name="work_resumption_date"/>
+                            <field name="leave_notes"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- تبويب المرفقات والتوقيع / Attachments & Signature Tab -->
+                <!-- ──────────────────────────────────── -->
+                <page string="المرفقات والتوقيع / Attachments &amp; Signature" name="saudi_attachments">
+                    <group>
+                        <group string="المستندات / Documents">
+                            <field name="national_id_file" filename="national_id_filename"/>
+                            <field name="national_id_filename" invisible="1"/>
+                            <field name="signed_contract_file" filename="signed_contract_filename"/>
+                            <field name="signed_contract_filename" invisible="1"/>
+                        </group>
+                        <group string="التوقيع الإلكتروني / Electronic Signature">
+                            <field name="employee_signature" widget="signature"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- تبويب السيرة الذاتية / CV Tab -->
+                <!-- ──────────────────────────────────── -->
+                <page string="السيرة الذاتية / CV" name="saudi_cv_info">
+                    <div style="margin-bottom: 20px; padding: 15px; border: 1px solid #d4e6f1; background-color: #eaf2f8; border-radius: 5px;">
+                        <group>
+                            <group string="تحليل ذكي للسيرة الذاتية / AI CV Parsing">
+                                <field name="cv_file" filename="cv_filename"/>
+                                <field name="cv_filename" invisible="1"/>
+                                <div>
+                                    <button name="action_parse_cv_ai"
+                                            type="object"
+                                            class="btn-secondary mt-2"
+                                            string="تحليل السيرة الذاتية بالذكاء الاصطناعي / AI Parse CV"
+                                            icon="fa-magic"/>
+                                </div>
+                            </group>
+                        </group>
+                    </div>
+                    <group>
+                        <group string="الهدف الوظيفي / Career Objective">
+                            <field name="cv_objective" nolabel="1"
+                                   placeholder="اكتب الهدف الوظيفي هنا... / Write career objective here..."/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="المؤهلات العلمية / Education">
+                            <field name="cv_education" nolabel="1"
+                                   placeholder="مثال: بكالوريوس علوم حاسب - جامعة الملك سعود - 2020&#10;Example: BSc Computer Science - King Saud University - 2020"/>
+                        </group>
+                        <group string="الخبرات العملية / Work Experience">
+                            <field name="cv_experience" nolabel="1"
+                                   placeholder="مثال: مطور أنظمة - شركة ABC - 2020-2023&#10;Example: System Developer - ABC Company - 2020-2023"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="المهارات / Skills">
+                            <field name="cv_skills" nolabel="1"
+                                   placeholder="مثال: Python, Odoo, SQL, JavaScript&#10;Example: Python, Odoo, SQL, JavaScript"/>
+                        </group>
+                        <group string="الشهادات والدورات / Certifications">
+                            <field name="cv_certifications" nolabel="1"
+                                   placeholder="مثال: PMP - 2022&#10;Example: PMP Certification - 2022"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="اللغات / Languages">
+                            <field name="cv_languages" nolabel="1"
+                                   placeholder="مثال: العربية (لغة أم) - الإنجليزية (متقدم)&#10;Example: Arabic (Native) - English (Advanced)"/>
+                        </group>
+                        <group string="المراجع / References">
+                            <field name="cv_references" nolabel="1"
+                                   placeholder="مثال: أحمد محمد - مدير سابق - 05XXXXXXXX&#10;Example: Ahmed Mohammed - Former Manager - 05XXXXXXXX"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- تبويب نهاية الخدمة / End of Service Tab -->
+                <!-- ──────────────────────────────────── -->
+                <page string="إنهـاء العلاقة التعاقدية / Contract Termination" name="saudi_eos">
+                    <group>
+                        <group string="بيانات الإنهاء / Termination Data">
+                            <field name="eos_termination_date"/>
+                            <field name="eos_termination_reason"/>
+                        </group>
+                        <group string="تصفية المستحقات المالية / Financial Settlement">
+                            <field name="eos_total_service_years"/>
+                            <field name="eos_reward_amount" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"
+                                   invisible="1"/>
+                            <field name="eos_reward_amount"/>
+                        </group>
+                    </group>
+                    <group string="تفاصيل الحساب / Calculation Details">
+                        <field name="eos_notes" nolabel="1" readonly="1"
+                               placeholder="سيتم عرض تفاصيل حساب المكافأة هنا تلقائياً / EOS calculation details will appear here automatically"/>
+                    </group>
+                    <div>
+                        <button name="action_compute_eos"
+                                type="object"
+                                class="btn-primary"
+                                string="حساب المكافأة / Calculate EOS"
+                                icon="fa-calculator"/>
+                    </div>
+                </page>
+
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- قائمة الموظفين / Employee Tree View (inherit)              -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="view_hr_employee_saudi_tree" model="ir.ui.view">
+        <field name="name">hr.employee.saudi.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="employee_phone" optional="show"/>
+                <field name="employee_hire_date" optional="show"/>
+                <field name="employee_job_title" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

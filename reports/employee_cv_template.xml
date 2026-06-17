@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- قالب تقرير السيرة الذاتية المطور / Modern CV Report QWeb Template -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <template id="report_employee_cv">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="employee">
+                <!-- Use basic_layout to avoid invoice headers/footers entirely -->
+                <t t-call="web.basic_layout">
+                    <div class="page" dir="rtl" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; padding: 0; margin: 0;">
+                        
+                        <!-- Main Container: 2-Column Split Layout -->
+                        <div style="display: table; width: 100%; min-height: 1000px; box-sizing: border-box; border: 1px solid #e0e0e0; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+                            
+                            <!-- ───────────────────────────────────────────────────────── -->
+                            <!-- RIGHT COLUMN: Sidebar (Dark Theme)                         -->
+                            <!-- ───────────────────────────────────────────────────────── -->
+                            <div style="display: table-cell; width: 35%; background-color: #2c3e50; color: #ecf0f1; padding: 40px 30px; vertical-align: top;">
+                                
+                                <!-- Profile Picture -->
+                                <div style="text-align: center; margin-bottom: 40px;">
+                                    <t t-if="employee.image_1920">
+                                        <img t-att-src="image_data_uri(employee.image_1920)"
+                                             style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 4px solid #34495e; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div style="width: 160px; height: 160px; border-radius: 50%; background-color: #34495e; display: flex; align-items: center; justify-content: center; margin: 0 auto; border: 4px solid #2c3e50; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                                            <span style="color: #95a5a6; font-size: 14px;">لا توجد صورة / No Photo</span>
+                                        </div>
+                                    </t>
+                                </div>
+                                
+                                <!-- Contact Information -->
+                                <div style="margin-bottom: 40px;">
+                                    <h3 style="font-size: 15px; border-bottom: 2px solid #1abc9c; padding-bottom: 8px; margin-bottom: 20px; color: #1abc9c; text-transform: uppercase; font-weight: bold;">
+                                        التواصل الشخصي / Contact
+                                    </h3>
+                                    
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">رقم الجوال / Phone</strong>
+                                        <span><t t-esc="employee.employee_phone or '-'"/></span>
+                                    </div>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">البريد الإلكتروني / Email</strong>
+                                        <span style="word-wrap: break-word;"><t t-esc="employee.employee_email or '-'"/></span>
+                                    </div>
+                                    <t t-if="employee.employee_address">
+                                        <div style="margin-bottom: 15px; font-size: 13px;">
+                                            <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">العنوان / Address</strong>
+                                            <span><t t-esc="employee.employee_address"/></span>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <!-- Basic Information -->
+                                <div style="margin-bottom: 40px;">
+                                    <h3 style="font-size: 15px; border-bottom: 2px solid #1abc9c; padding-bottom: 8px; margin-bottom: 20px; color: #1abc9c; text-transform: uppercase; font-weight: bold;">
+                                        معلومات أساسية / Basic Info
+                                    </h3>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">تاريخ الميلاد / DOB</strong>
+                                        <span>
+                                            <t t-if="employee.employee_date_of_birth">
+                                                <t t-esc="employee.employee_date_of_birth" t-options='{"widget": "date"}'/>
+                                            </t>
+                                            <t t-else="">-</t>
+                                        </span>
+                                    </div>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">رقم الهوية / ID</strong>
+                                        <span><t t-esc="employee.employee_national_id_number or '-'"/></span>
+                                    </div>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">الجنسية / Nationality</strong>
+                                        <span><t t-esc="employee.employee_nationality.name or '-'"/></span>
+                                    </div>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">الجنس / Gender</strong>
+                                        <span>
+                                            <t t-if="employee.employee_gender == 'male'">ذكر / Male</t>
+                                            <t t-elif="employee.employee_gender == 'female'">أنثى / Female</t>
+                                            <t t-else="">-</t>
+                                        </span>
+                                    </div>
+                                    <div style="margin-bottom: 15px; font-size: 13px;">
+                                        <strong style="display: block; color: #bdc3c7; margin-bottom: 3px;">الحالة الاجتماعية / Marital Status</strong>
+                                        <span>
+                                            <t t-if="employee.employee_marital_status == 'single'">أعزب / Single</t>
+                                            <t t-elif="employee.employee_marital_status == 'married'">متزوج / Married</t>
+                                            <t t-elif="employee.employee_marital_status == 'divorced'">مطلق / Divorced</t>
+                                            <t t-elif="employee.employee_marital_status == 'widowed'">أرمل / Widowed</t>
+                                            <t t-else="">-</t>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Languages (If present) -->
+                                <t t-if="employee.cv_languages">
+                                    <div style="margin-bottom: 40px;">
+                                        <h3 style="font-size: 15px; border-bottom: 2px solid #1abc9c; padding-bottom: 8px; margin-bottom: 20px; color: #1abc9c; text-transform: uppercase; font-weight: bold;">
+                                            اللغات / Languages
+                                        </h3>
+                                        <div style="font-size: 13px; white-space: pre-line; line-height: 1.8;">
+                                            <t t-esc="employee.cv_languages"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                            </div>
+                            
+                            <!-- ───────────────────────────────────────────────────────── -->
+                            <!-- LEFT COLUMN: Main Content (Light Theme)                    -->
+                            <!-- ───────────────────────────────────────────────────────── -->
+                            <div style="display: table-cell; width: 65%; padding: 50px 40px; background-color: #ffffff; vertical-align: top;">
+                                
+                                <!-- Header: Name & Title -->
+                                <div style="margin-bottom: 50px;">
+                                    <h1 style="font-size: 34px; color: #2c3e50; margin: 0 0 10px 0; font-weight: 800;">
+                                        <t t-esc="employee.employee_full_name_ar or employee.name"/>
+                                    </h1>
+                                    <h2 style="font-size: 22px; color: #7f8c8d; margin: 0 0 15px 0; font-weight: 400;">
+                                        <t t-esc="employee.employee_full_name_en or '-'"/>
+                                    </h2>
+                                    <div style="display: inline-block; background-color: #e8f8f5; color: #16a085; padding: 6px 15px; border-radius: 4px; font-weight: bold; font-size: 16px; letter-spacing: 0.5px;">
+                                        <t t-esc="employee.employee_job_title or employee.job_title or 'المسمى الوظيفي غير متوفر'"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Career Objective -->
+                                <t t-if="employee.cv_objective">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            الهدف الوظيفي / Career Objective
+                                        </h4>
+                                        <p style="font-size: 14px; color: #555; line-height: 1.9; text-align: justify; white-space: pre-line; margin: 0;">
+                                            <t t-esc="employee.cv_objective"/>
+                                        </p>
+                                    </div>
+                                </t>
+                                
+                                <!-- Work Experience -->
+                                <t t-if="employee.cv_experience">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            الخبرات العملية / Work Experience
+                                        </h4>
+                                        <div style="font-size: 14px; color: #555; line-height: 1.9; white-space: pre-line;">
+                                            <t t-esc="employee.cv_experience"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                
+                                <!-- Education -->
+                                <t t-if="employee.cv_education">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            المؤهلات العلمية / Education
+                                        </h4>
+                                        <div style="font-size: 14px; color: #555; line-height: 1.9; white-space: pre-line;">
+                                            <t t-esc="employee.cv_education"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                
+                                <!-- Skills -->
+                                <t t-if="employee.cv_skills">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            المهارات / Skills
+                                        </h4>
+                                        <div style="font-size: 14px; color: #444; line-height: 1.9; white-space: pre-line; background-color: #f8f9fa; padding: 18px; border-radius: 6px; border-right: 3px solid #1abc9c;">
+                                            <t t-esc="employee.cv_skills"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Certifications -->
+                                <t t-if="employee.cv_certifications">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            الشهادات والدورات / Certifications
+                                        </h4>
+                                        <div style="font-size: 14px; color: #555; line-height: 1.9; white-space: pre-line;">
+                                            <t t-esc="employee.cv_certifications"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- References -->
+                                <t t-if="employee.cv_references">
+                                    <div style="margin-bottom: 35px;">
+                                        <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 15px; display: flex; align-items: center;">
+                                            <span style="background-color: #2c3e50; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                            المراجع / References
+                                        </h4>
+                                        <div style="font-size: 14px; color: #555; line-height: 1.9; white-space: pre-line;">
+                                            <t t-esc="employee.cv_references"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Professional Contract Info -->
+                                <div style="margin-bottom: 40px; margin-top: 50px;">
+                                    <h4 style="font-size: 19px; color: #2c3e50; border-bottom: 1px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 20px; display: flex; align-items: center;">
+                                        <span style="background-color: #7f8c8d; width: 8px; height: 19px; display: inline-block; margin-left: 12px; border-radius: 2px;"></span>
+                                        بيانات داخلية / Internal Details
+                                    </h4>
+                                    <table style="width: 100%; font-size: 13px; color: #555; text-align: right; background-color: #fcfcfc; border: 1px solid #eee; border-radius: 4px;">
+                                        <tr>
+                                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>تاريخ التعيين / Hire Date:</strong></td>
+                                            <td style="padding: 10px; border-bottom: 1px solid #eee;">
+                                                <t t-if="employee.employee_hire_date">
+                                                    <t t-esc="employee.employee_hire_date" t-options='{"widget": "date"}'/>
+                                                </t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>القسم / Department:</strong></td>
+                                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><t t-esc="employee.employee_department_name or '-'"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;"><strong>نوع العقد / Contract Type:</strong></td>
+                                            <td style="padding: 10px;" colspan="3">
+                                                <t t-if="employee.employee_contract_type == 'permanent'">دائم / Permanent</t>
+                                                <t t-elif="employee.employee_contract_type == 'temporary'">مؤقت / Temporary</t>
+                                                <t t-elif="employee.employee_contract_type == 'part_time'">دوام جزئي / Part Time</t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <!-- Signature Section -->
+                                <div style="margin-top: 60px; padding-top: 30px; border-top: 2px dashed #bdc3c7;">
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td style="width: 50%; text-align: right; vertical-align: bottom;">
+                                                <strong style="display: block; font-size: 15px; color: #2c3e50; margin-bottom: 8px;">تاريخ الطباعة / Print Date</strong>
+                                                <span style="font-size: 14px; color: #7f8c8d;">
+                                                    <span t-esc="context_today().strftime('%Y-%m-%d')"/>
+                                                </span>
+                                            </td>
+                                            <td style="width: 50%; text-align: left; vertical-align: bottom;">
+                                                <t t-if="employee.employee_signature">
+                                                    <strong style="display: block; font-size: 15px; color: #2c3e50; margin-bottom: 15px; text-align: center;">التوقيع الإلكتروني / E-Signature</strong>
+                                                    <img t-att-src="image_data_uri(employee.employee_signature)" style="max-height: 80px; display: block; margin: 0 auto; mix-blend-mode: multiply;"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

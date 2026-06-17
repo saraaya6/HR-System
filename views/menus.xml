@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- القائمة الرئيسية / Main Root Menu                          -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_saudi_hr_root"
+              name="الموارد البشرية السعودية / Saudi HR"
+              web_icon="saudi_hr_system,static/description/icon.png"
+              sequence="5"/>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- قائمة الموظفين / Employees Menu                            -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_saudi_hr_employees"
+              name="الموظفين / Employees"
+              parent="menu_saudi_hr_root"
+              sequence="10"/>
+
+    <menuitem id="menu_saudi_hr_employee_list"
+              name="قائمة الموظفين / Employee List"
+              parent="menu_saudi_hr_employees"
+              action="hr.open_view_employee_list_my"
+              sequence="10"/>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- قائمة الحضور والانصراف / Attendance Menu                    -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_saudi_hr_attendance"
+              name="الحضور والانصراف / Attendance"
+              parent="menu_saudi_hr_root"
+              sequence="20"/>
+
+    <menuitem id="menu_saudi_hr_attendance_records"
+              name="سجلات الحضور / Attendance Records"
+              parent="menu_saudi_hr_attendance"
+              action="action_hr_attendance_custom"
+              sequence="10"/>
+
+    <menuitem id="menu_saudi_hr_shift_config"
+              name="إعدادات الورديات / Shift Configuration"
+              parent="menu_saudi_hr_attendance"
+              action="action_hr_shift_config"
+              sequence="20"/>
+
+</odoo>
